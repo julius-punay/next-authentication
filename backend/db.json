@@ -1,0 +1,48 @@
+{
+  "users": [
+    {
+      "id": "03d6756a-3c04-4708-be20-de9e9e602a21",
+      "email": "test111@gmail.com",
+      "passwordHash": "$2b$10$DR21LWnNjIolKr4.McoGDuew.83fr6iMS3kAFbWiApeoJjYODxxFO",
+      "info": {
+        "hairColor": "Brown",
+        "favoriteFood": "Pizza",
+        "bio": "I like Brown and Pizza"
+      },
+      "isVerified": false
+    },
+    {
+      "id": "337aac79-f173-4560-a525-cd20dc960d2a",
+      "email": "test1@gmail.com",
+      "passwordHash": "$2b$10$4fTlhzKbeFPQ9EUObUaQ0ufntYIVUpCWY0ngfEGunqWFe8pZQW34O",
+      "info": {
+        "hairColor": "Yellow",
+        "favoriteFood": "Cake",
+        "bio": "I like Green and Hotdog"
+      },
+      "isVerified": false
+    },
+    {
+      "id": "4e25bff4-1503-4167-8c4f-1b90f459a7dc",
+      "email": "test2@gmail.com",
+      "passwordHash": "$2b$10$F19Sg8Fb1ihWrnUoJ8nXieJJZz7QlJEqC6vlAW610TGfSXAa7og0G",
+      "info": {
+        "hairColor": "Black",
+        "favoriteFood": "Chicken",
+        "bio": "i love black with chicken"
+      },
+      "isVerified": false
+    },
+    {
+      "id": "e6434821-dadd-4a72-87b6-ae8ffe976bc1",
+      "email": "test3@gmail.com",
+      "passwordHash": "$2b$10$ZEPjUvbaxhNYdo2eAlHDrOLcoPYU/48cEBbOJh2oVuV3.RtBkB5EK",
+      "info": {
+        "hairColor": "",
+        "favoriteFood": "",
+        "bio": ""
+      },
+      "isVerified": false
+    }
+  ]
+}
