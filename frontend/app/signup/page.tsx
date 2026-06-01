@@ -32,7 +32,7 @@ function Page() {
 
     setToken(token);
 
-    router.push("/userInfoPage");
+    router.push("../pleaseVerifyEmail");
   };
 
   return (
@@ -61,6 +61,9 @@ function Page() {
       />
 
       <button onClick={onSignupClicked}>Signup</button>
+      <button onClick={() => router.push("/login")}>
+        Already have an account? Login
+      </button>
     </div>
   );
 }

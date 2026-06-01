@@ -50,6 +50,9 @@ function Page() {
       />
 
       <button onClick={onLoginClicked}>Login</button>
+      <button onClick={() => router.push("/signup")}>
+        Dont have an account? Signup
+      </button>
     </div>
   );
 }

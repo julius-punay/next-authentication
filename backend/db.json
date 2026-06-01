@@ -12,37 +12,17 @@
       "isVerified": false
     },
     {
-      "id": "337aac79-f173-4560-a525-cd20dc960d2a",
-      "email": "test1@gmail.com",
-      "passwordHash": "$2b$10$4fTlhzKbeFPQ9EUObUaQ0ufntYIVUpCWY0ngfEGunqWFe8pZQW34O",
-      "info": {
-        "hairColor": "Yellow",
-        "favoriteFood": "Cake",
-        "bio": "I like Green and Hotdog"
-      },
-      "isVerified": false
-    },
-    {
-      "id": "4e25bff4-1503-4167-8c4f-1b90f459a7dc",
-      "email": "test2@gmail.com",
-      "passwordHash": "$2b$10$F19Sg8Fb1ihWrnUoJ8nXieJJZz7QlJEqC6vlAW610TGfSXAa7og0G",
-      "info": {
-        "hairColor": "Black",
-        "favoriteFood": "Chicken",
-        "bio": "i love black with chicken"
-      },
-      "isVerified": false
-    },
-    {
-      "id": "e6434821-dadd-4a72-87b6-ae8ffe976bc1",
-      "email": "test3@gmail.com",
-      "passwordHash": "$2b$10$ZEPjUvbaxhNYdo2eAlHDrOLcoPYU/48cEBbOJh2oVuV3.RtBkB5EK",
+      "id": "9f3c0c0c-b860-4987-82b1-05ba90f21c2f",
+      "email": "punayjulius04@gmail.com",
+      "passwordHash": "$2b$10$6YPEjzYlcUfJak5rk8vbO.2XcAaz88/qTrWFxRYI9R8P6rIjHkKYC",
       "info": {
         "hairColor": "",
         "favoriteFood": "",
         "bio": ""
       },
-      "isVerified": false
+      "isVerified": true,
+      "verificationString": "65c6b563-fa73-4449-ab9f-6a50950df18a",
+      "passwordResetCode": null
     }
   ]
 }
