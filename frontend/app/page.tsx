@@ -11,6 +11,9 @@ function Page() {
       <button>
         <Link href="/signup">Register</Link>
       </button>
+      <button>
+        <Link href="/forgotPassword">Forgot Password</Link>
+      </button>
     </div>
   );
 }

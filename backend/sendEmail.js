@@ -1,30 +1,21 @@
 const nodemailer = require("nodemailer");
 
-async function sendEmail() {
-
+async function sendEmail(data) {
   const transporter = nodemailer.createTransport({
-    host: "live.smtp.mailtrap.io",
-    port: 2525,
+    host: "sandbox.smtp.mailtrap.io",
+    port: 587,
     secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
     auth: {
-      user: "api",
-      pass: "a77cd6a0209bccc5dbc7ee2dea25968f",
+      user: "6d244bca1ba968",
+      pass: "7412d4732c49ba",
     },
   });
 
   const info = await transporter.sendMail({
-    from: "team@demomailtrap.co", // sender address
-    to: "punayjulius04@gmail.com", // list of recipients
-    subject: "Hello", // subject line
-    text: "Hello world?", // plain text body
-    html: "<b>Hello world? friend domain 23</b>", // HTML body
+    ...data,
   });
 
   console.log("Message sent: %s", info.messageId);
 }
 
-async function main() {
-  await sendEmail();
-}
-
-sendEmail().catch(console.error);
+module.exports = { sendEmail };

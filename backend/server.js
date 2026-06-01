@@ -1,9 +1,11 @@
+"use client";
 const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { v4: uuidv4 } = require("uuid");
 const { db, saveDB } = require("./db");
+const { sendEmail } = require("./sendEmail");
 
 const app = express();
 const port = 3001;
@@ -37,6 +39,8 @@ app.post("/api/sign-up", async (req, res) => {
   const passwordHash = await bcrypt.hash(password, 10);
   const id = uuidv4();
 
+  const verificationString = uuidv4();
+
   const startingInfo = {
     hairColor: "",
     favoriteFood: "",
@@ -49,9 +53,22 @@ app.post("/api/sign-up", async (req, res) => {
     passwordHash,
     info: startingInfo,
     isVerified: false,
+    verificationString,
   });
 
   saveDB();
+
+  try {
+    await sendEmail({
+      from: "team@demomailtrap.co",
+      to: email,
+      subject: "Please verify your email",
+      text: `Click the following link to verify your email: http://localhost:3000/emailVerification/${verificationString}`,
+    });
+  } catch (error) {
+    console.log(error);
+    res.sendStatus(500);
+  }
 
   const jwtSecret = process.env.JWT_SECRET;
 
@@ -198,6 +215,104 @@ app.put("/api/users/:userId", (req, res) => {
       token,
     });
   });
+});
+
+app.put("/api/verify-email", async (req, res) => {
+  const { verificationString } = req.body;
+
+  const user = db.users.find(
+    (user) => user.verificationString === verificationString,
+  );
+
+  if (!user) {
+    return res.status(401).json({
+      message: "Invalid verification code",
+    });
+  }
+
+  user.isVerified = true;
+
+  saveDB();
+
+  const token = jwt.sign(
+    {
+      id: user.id,
+      email: user.email,
+      info: user.info,
+      isVerified: true,
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "2d",
+    },
+  );
+
+  return res.status(200).json({
+    token,
+  });
+});
+
+app.put("/api/forgot-password/:email", async (req, res) => {
+  try {
+    const { email } = req.params;
+
+    const user = db.users.find((user) => user.email === email);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    const passwordResetCode = uuidv4();
+
+    user.passwordResetCode = passwordResetCode;
+
+    saveDB();
+
+    await sendEmail({
+      from: "team@demomailtrap.co",
+      to: email,
+      subject: "Password Reset Request",
+      text: `To reset your password, click the following link:
+
+http://localhost:3000/forgotPassword/${passwordResetCode}`,
+    });
+
+    return res.status(200).json({
+      message: "Reset email sent",
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+app.post("/api/user/:passwordResetCode/reset-password", async (req, res) => {
+  const { passwordResetCode } = req.params;
+  const { newPassword } = req.body;
+
+  const user = db.users.find(
+    (user) => user.passwordResetCode === passwordResetCode,
+  );
+
+  if (!user) {
+    return res.status(404).json({
+      message: "Invalid reset code",
+    });
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+
+  user.passwordHash = passwordHash;
+  user.passwordResetCode = null;
+
+  saveDB();
+
+  return res.sendStatus(200);
 });
 
 app.listen(port, () => {

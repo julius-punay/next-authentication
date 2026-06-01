@@ -11,7 +11,7 @@ function Page() {
 
   const router = useRouter();
 
-  const login = () => router.push("/login");
+  const login = () => router.push("/");
 
   if (!user) {
     return (
@@ -39,7 +39,7 @@ function Page() {
   const logOut = () => {
     localStorage.removeItem("token");
 
-    router.push("/login");
+    router.push("/");
   };
 
   useEffect(() => {
